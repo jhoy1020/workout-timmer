@@ -23,23 +23,24 @@ function timeStep(v: number, dir: 1 | -1): number {
   return ref < 60 ? 5 : ref < 300 ? 15 : 30;
 }
 
+// Tap = one step. Long-press = keep stepping until released.
 function useHoldRepeat(fn: () => void) {
   const fnRef = useRef(fn);
   fnRef.current = fn;
-  const timers = useRef<{ t?: ReturnType<typeof setTimeout>; i?: ReturnType<typeof setInterval> }>({});
+  const timer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
   const stop = () => {
-    if (timers.current.t) clearTimeout(timers.current.t);
-    if (timers.current.i) clearInterval(timers.current.i);
-    timers.current = {};
+    if (timer.current) clearInterval(timer.current);
+    timer.current = undefined;
   };
   useEffect(() => stop, []);
   return {
-    onPressIn: () => {
+    onPress: () => fnRef.current(),
+    onLongPress: () => {
       fnRef.current();
-      timers.current.t = setTimeout(() => {
-        timers.current.i = setInterval(() => fnRef.current(), 90);
-      }, 420);
+      stop();
+      timer.current = setInterval(() => fnRef.current(), 90);
     },
+    delayLongPress: 400,
     onPressOut: stop,
   };
 }

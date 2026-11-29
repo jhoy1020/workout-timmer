@@ -75,3 +75,19 @@ export async function loadSettings(): Promise<Settings> {
 }
 
 export const saveSettings = (s: Settings) => writeJson(SETTINGS_KEY, s);
+
+// Quick Start: an unsaved workout. Its last-used values are remembered so it
+// opens the way you left it.
+const QUICK_KEY = 'workoutTimer.quick.v1';
+export const QUICK_ID = 'quick-start';
+
+export function defaultQuick(): Workout {
+  return { ...blankWorkout(), id: QUICK_ID, name: 'Quick Start', work: 60, rest: 10, rounds: 10 };
+}
+
+export async function loadQuick(): Promise<Workout> {
+  const saved = await readJson<Partial<Workout>>(QUICK_KEY);
+  return { ...defaultQuick(), ...(saved ?? {}), id: QUICK_ID, name: 'Quick Start' };
+}
+
+export const saveQuick = (w: Workout) => writeJson(QUICK_KEY, w);

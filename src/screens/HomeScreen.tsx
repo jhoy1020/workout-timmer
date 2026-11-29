@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Icon from '../components/Icon';
+import QuickStart from '../components/QuickStart';
 import { colors, digits } from '../theme';
 import { formatTime, summarize, totalSeconds } from '../timeline';
 import type { Settings, Workout } from '../types';
@@ -13,6 +14,9 @@ interface Props {
   onStart: (w: Workout) => void;
   onEdit: (w: Workout) => void;
   onNew: () => void;
+  quick: Workout;
+  onQuickChange: (w: Workout) => void;
+  onQuickSave: (w: Workout) => void;
 }
 
 const SETTING_ROWS: { key: keyof Settings; label: string; hint: string }[] = [
@@ -22,12 +26,16 @@ const SETTING_ROWS: { key: keyof Settings; label: string; hint: string }[] = [
   { key: 'vibrate', label: 'Vibrate', hint: 'Buzz on each change' },
 ];
 
-export default function HomeScreen({ workouts, settings, onSettings, onStart, onEdit, onNew }: Props) {
+export default function HomeScreen({ workouts, settings, onSettings, onStart, onEdit, onNew, quick, onQuickChange, onQuickSave }: Props) {
   const insets = useSafeAreaInsets();
   return (
     <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { paddingTop: insets.top + 20, paddingBottom: insets.bottom + 32 }]}>
       <Text style={styles.title}>Rounds</Text>
       <Text style={styles.subtitle}>Interval timer</Text>
+
+      <QuickStart value={quick} onChange={onQuickChange} onStart={onStart} onSave={onQuickSave} />
+
+      <Text style={[styles.section, { marginTop: 0 }]}>My workouts</Text>
 
       <View style={styles.list}>
         {workouts.map((w) => (

@@ -4,6 +4,7 @@ A free interval timer for phone workouts, built with Expo (React Native + TypeSc
 
 ## What it does
 
+- **Quick Start**: set work, rest and rounds on the home screen and tap Start, with nothing to save. It remembers your last values, and *Save as workout* keeps one if you want.
 - **Work time**: 5 s up to 99 min. Use the −/+ buttons (hold to repeat) or quick picks (0:30, 1:00, 2:00, 5:00, 10:00).
 - **Rest / transition** between rounds: off, 5 s, 10 s, 15 s, 30 s, or any value.
 - **Rounds**: work intervals per set, e.g. 10 × 1 min or 5 × 5 min.

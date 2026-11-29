@@ -6,8 +6,9 @@ import { prepareCues } from './src/cues';
 import EditScreen from './src/screens/EditScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import RunScreen from './src/screens/RunScreen';
-import { blankWorkout, loadSettings, loadWorkouts, newId, saveSettings, saveWorkouts } from './src/storage';
+import { blankWorkout, defaultQuick, loadQuick, loadSettings, loadWorkouts, newId, saveQuick, saveSettings, saveWorkouts } from './src/storage';
 import { colors } from './src/theme';
+import { formatTime } from './src/timeline';
 import { DEFAULT_SETTINGS, type Settings, type Workout } from './src/types';
 
 type Route = { name: 'home' } | { name: 'edit'; workout: Workout; isNew: boolean } | { name: 'run'; workout: Workout };
@@ -17,11 +18,13 @@ export default function App() {
   const [workouts, setWorkouts] = useState<Workout[]>([]);
   const [settings, setSettingsState] = useState<Settings>(DEFAULT_SETTINGS);
   const [route, setRoute] = useState<Route>({ name: 'home' });
+  const [quick, setQuickState] = useState<Workout>(defaultQuick());
 
   useEffect(() => {
-    Promise.all([loadWorkouts(), loadSettings()]).then(([w, s]) => {
+    Promise.all([loadWorkouts(), loadSettings(), loadQuick()]).then(([w, s, q]) => {
       setWorkouts(w);
       setSettingsState(s);
+      setQuickState(q);
       setReady(true);
     });
   }, []);
@@ -47,6 +50,11 @@ export default function App() {
     setSettingsState(s);
     saveSettings(s);
   }, []);
+
+  const setQuick = (w: Workout) => {
+    setQuickState(w);
+    saveQuick(w);
+  };
 
   const upsert = (w: Workout) => {
     const exists = workouts.some((x) => x.id === w.id);
@@ -98,6 +106,15 @@ export default function App() {
         onStart={start}
         onEdit={(w) => setRoute({ name: 'edit', workout: w, isNew: false })}
         onNew={() => setRoute({ name: 'edit', workout: blankWorkout(), isNew: true })}
+        quick={quick}
+        onQuickChange={setQuick}
+        onQuickSave={(q) =>
+          setRoute({
+            name: 'edit',
+            workout: { ...q, id: newId(), name: `${q.rounds} × ${formatTime(q.work)}`, updatedAt: Date.now() },
+            isNew: true,
+          })
+        }
       />
     );
   }
