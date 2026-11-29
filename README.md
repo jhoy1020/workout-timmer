@@ -39,8 +39,10 @@ When the build finishes, open the link on your phone, download the APK and insta
 ### iPhone as a standalone app
 `npx eas-cli@latest build -p ios --profile preview` needs an Apple Developer account ($99/yr) and your device registered (`eas device:create`). Without one, use Expo Go (Option 1) or the web build below.
 
-### Option 3: Web / home-screen app
-`npm run web:build` writes a static site to `dist/`. Host it anywhere free (Netlify drop, GitHub Pages, Azure Static Web Apps), open it on your phone, then use *Add to Home Screen*.
+### Option 3: Web / home-screen app (live)
+**https://jhoy1020.github.io/workout-timmer/**: open it on your phone, then use *Add to Home Screen* (Safari: Share → Add to Home Screen; Chrome: ⋮ → Add to Home screen / Install app). It opens full screen with its own icon.
+
+Every push to `main` rebuilds and redeploys it automatically (`.github/workflows/deploy-web.yml` → `gh-pages` branch).
 
 ## Development
 

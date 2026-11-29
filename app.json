@@ -44,6 +44,9 @@
     "plugins": [
       "expo-audio",
       "expo-asset"
-    ]
+    ],
+    "experiments": {
+      "baseUrl": "/workout-timmer"
+    }
   }
 }
