@@ -3,6 +3,7 @@ import { ActivityIndicator, BackHandler, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { prepareCues } from './src/cues';
+import { useKeepScreenOn } from './src/keepAwake';
 import EditScreen from './src/screens/EditScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import RunScreen from './src/screens/RunScreen';
@@ -19,6 +20,9 @@ export default function App() {
   const [settings, setSettingsState] = useState<Settings>(DEFAULT_SETTINGS);
   const [route, setRoute] = useState<Route>({ name: 'home' });
   const [quick, setQuickState] = useState<Workout>(defaultQuick());
+
+  // Screen stays on the whole time the app is open, not just during a workout.
+  useKeepScreenOn();
 
   useEffect(() => {
     Promise.all([loadWorkouts(), loadSettings(), loadQuick()]).then(([w, s, q]) => {

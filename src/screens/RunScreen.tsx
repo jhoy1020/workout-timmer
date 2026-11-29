@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { StatusBar } from 'expo-status-bar';
 import Icon from '../components/Icon';
 import { buzz, playSound, speak, stopSpeech } from '../cues';
@@ -33,13 +32,6 @@ function announce(seg: Segment): string {
 }
 
 export default function RunScreen({ workout, settings, onSettings, onExit }: Props) {
-  // Keep the screen on for the whole workout (browsers may refuse — that's fine).
-  useEffect(() => {
-    activateKeepAwakeAsync('run').catch(() => {});
-    return () => {
-      deactivateKeepAwake('run').catch(() => {});
-    };
-  }, []);
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const segments = useMemo(() => buildTimeline(workout), [workout]);
