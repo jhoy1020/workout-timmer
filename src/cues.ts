@@ -16,24 +16,26 @@ const SOURCES: Record<SoundName, number> = {
   done: require('../assets/sounds/done.wav'),
 };
 
-let players: Partial<Record<SoundName, AudioPlayer>> = {};
+const players: Partial<Record<SoundName, AudioPlayer>> = {};
 let prepared = false;
 
-/** Call from a button press (browsers only allow audio after a tap). */
-export async function prepareCues(): Promise<void> {
+/**
+ * Call from a button press. Creates the players synchronously (so the first
+ * beep of a workout is never lost), then sets the audio mode so cues mix with
+ * whatever music is playing instead of pausing or lowering it.
+ */
+export function prepareCues(): void {
   if (prepared) return;
-  prepared = true;
-  try {
-    // Play over the silent switch and duck (not stop) the user's music.
-    await setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'duckOthers', shouldPlayInBackground: true });
-  } catch {}
   (Object.keys(SOURCES) as SoundName[]).forEach((name) => {
+    if (players[name]) return;
     try {
       const p = createAudioPlayer(SOURCES[name]);
       p.volume = 1;
       players[name] = p;
     } catch {}
   });
+  prepared = (Object.keys(SOURCES) as SoundName[]).every((n) => players[n]);
+  setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'mixWithOthers', shouldPlayInBackground: true }).catch(() => {});
 }
 
 export function playSound(name: SoundName, settings: Settings): void {
