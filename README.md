@@ -11,7 +11,7 @@ A free interval timer for phone workouts, built with Expo (React Native + TypeSc
 - **Sets**: repeats the whole block of rounds, with a longer rest between sets.
 - **Get ready** countdown before round 1, plus an optional **cool down** at the end.
 - **Movements (optional)**: name your exercises. They rotate through the rounds, show on screen, and are announced during the rest ("Rest. Next, push-ups").
-- **Cues**: start beep, 3-2-1 countdown beeps, "Halfway" voice call, completion chime, voice announcements and vibration. Each can be toggled in Settings. Music ducks under the cues instead of stopping.
+- **Cues**: start beep, 3-2-1 countdown beeps, "Halfway" voice call, completion chime, voice announcements and vibration. Each can be toggled in Settings. Cues mix on top of Spotify or other music without pausing or lowering it. On iPhone, beeps follow the silent switch.
 - **Run screen**: the background color shows the phase (work orange, rest green, set rest blue, get ready yellow, cool down purple). It shows a big countdown, round and set counters, the next interval, elapsed and remaining time, and has pause, skip and back controls. Tap the time to pause.
 - **Saved workouts**: create, edit, duplicate and delete. Workouts are stored on the phone. It ships with four starters.
 - **Screen stays on** the whole time the app is open, not only during a workout. In the browser / home-screen version it re-requests the wake lock whenever you return to the app or tap. On iPhone it also runs a silent invisible video, which keeps iOS awake where the wake lock isn't honored (home-screen apps before iOS 18.4). The clock is timestamp-based, so it stays accurate if the phone stutters.
